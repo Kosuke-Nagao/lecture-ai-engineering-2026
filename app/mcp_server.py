@@ -27,6 +27,27 @@ server = MCPServer(
 # 第3回と同じ関数を、そのまま MCP のツールとして公開する。docstring と型ヒントが説明文になる
 server.tool()(tools.search_glossary)
 
+# make_quize 追加
+@server.tool()
+def make_quiz(lecture: int) -> str:
+    """指定された講義回の確認クイズを1問作る。
+    lecture には講義回の番号を整数で指定する。
+    """
+    entries = tools.load_glossary()
+    candidates = [entry for entry in entries if entry["lecture"] == lecture]
+
+    if not candidates:
+        available = sorted({entry["lecture"] for entry in entries})
+        lecture_list = "、".join(f"第{number}回" for number in available)
+        return (
+            f"第{lecture}回のクイズは作れません。"
+            f"用語集に登録されている回から選んでください（{lecture_list}）。"
+        )
+
+    entry = candidates[0]
+    return f"問題：{entry['definition']}\n正解：{entry['term']}"
+
+
 # TODO(宿題・基礎): get_lecture_summary も公開しよう
 
 
