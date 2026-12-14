@@ -114,9 +114,14 @@
 <!-- 実装まで進んだら書きます。 -->
 
 - 変更したところと理由：
+  - `simplechat/frontend/src/App.jsx` の画面見出しに `（lec07「実装」）` を追記した（画面見出しを`Bedrock LLM チャットボット（lec07「実装」）`にした）。 チャットボット再デプロイの結果を公開画面で確認しやすくするため
 - plan の差分（最後の行と、変わるリソース）：
+  - `Plan: 1 to add, 1 to change, 1 to destroy.` S3に新しいJavaScriptファイルを追加し、`index.html` を更新して、古いJavaScriptファイルを削除する計画だった
 - 変更の前後の結果（同じ質問での違い）：
+  - 同じ公開URLで、変更後に見出しの末尾へ `（lec07「実装」）` が表示された。変更前後とも、同じ質問「こんにちは」に日本語の応答が返った
+  - 画面見出しに `（lec07「実装」）` を追記しただけだったので変更前後の動作に大きな違いはなかった
 - 戻し方と、戻した結果：
+  - 見出しを元の文言に戻し、`npm run build` で再ビルドした。`terraform plan -out=lec07-restore.tfplan` で差分を確認し、`terraform apply lec07-restore.tfplan` を実行した。適用結果は `1 added, 1 changed, 1 destroyed` だった。同じ公開URLで元の見出しに戻り、「こんにちは」に日本語の応答が返ることを確認した
 
 ### 発展1 の記録
 
